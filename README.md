@@ -30,7 +30,7 @@
 
 1. 浏览器安装 [Tampermonkey](https://www.tampermonkey.net/)（Chrome / Edge 等 Chromium 内核浏览器）。
 2. 打开 Tampermonkey 管理面板 →「添加新脚本」，把本仓库中的
-   `超星学习通助手（大模型版·免费无广告）.js` 全部内容粘贴进去并保存；
+   `超星学习通助手（大模型版）.js` 全部内容粘贴进去并保存；
    或直接把该 `.js` 文件拖进 Tampermonkey 管理面板。
 3. 打开学习通（`*.chaoxing.com`）任意课程页面，右侧出现「满分助手」浮层即安装成功。
 
@@ -97,7 +97,7 @@ API KEY 错误、未开通该模型，或中转站要求额外的自定义头。
 
 ```
 chaoxing-assistant/
-├── 超星学习通助手（大模型版·免费无广告）.js   # 用户脚本本体
+├── 超星学习通助手（大模型版）.js   # 用户脚本本体
 ├── README.md
 └── LICENSE
 ```

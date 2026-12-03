@@ -47,23 +47,25 @@
 | 接口地址 | 如 `https://api.deepseek.com`；只写到 `/v1` 也可以，脚本会自动补齐协议路径 |
 | API KEY | 仅保存在本地 Tampermonkey 存储中，不会上传；Ollama 等本地模型可留空 |
 | 调用协议 | `openai`、`openai-responses`、`anthropic`、`gemini`、`ollama`；留空则按接口地址自动推断 |
-| 模型名称 | 如 `deepseek-chat`、`gpt-4o-mini`、`claude-3-5-sonnet-latest`、`qwen-plus`、`llama3.1` |
+| 模型名称 | **必填**，填厂商文档中的当前模型 ID，如 `deepseek-flash`、`gpt-6.2-astra`、`glm-5.4` |
 
 ### 常见服务商配置示例
 
-| 提供方 ID | 接口地址 | 调用协议 | 模型名称 |
-| --- | --- | --- | --- |
-| `deepseek` | `https://api.deepseek.com` | `openai` | `deepseek-chat` |
-| `openai` | `https://api.openai.com/v1` | `openai` | `gpt-4o-mini` |
-| `moonshot` | `https://api.moonshot.cn/v1` | `openai` | `moonshot-v1-8k` |
-| `qwen` | `https://dashscope.aliyuncs.com/compatible-mode/v1` | `openai` | `qwen-plus` |
-| `zhipu` | `https://open.bigmodel.cn/api/paas/v4` | `openai` | `glm-4-plus` |
-| `siliconflow` | `https://api.siliconflow.cn/v1` | `openai` | `Qwen/Qwen2.5-7B-Instruct` |
-| `anthropic` | `https://api.anthropic.com` | `anthropic` | `claude-3-5-sonnet-latest` |
-| `gemini` | `https://generativelanguage.googleapis.com` | `gemini` | `gemini-1.5-pro` |
-| `ollama` | `http://localhost:11434` | `ollama` | `llama3.1` |
+> 各厂商的模型 ID 迭代很快，旧 ID 会下线并返回 `model not found`。下表**于 2026-12-03 逐个核对过官方文档**，但仅作起步参考；实际使用前请先看一眼对应厂商的模型列表。
 
-> 自建中转或聚合站：提供方 ID 随便填，接口地址写完整地址，调用协议按中转站兼容的格式选 `openai` 即可。
+| 提供方 ID | 接口地址 | 调用协议 | 模型名称（2026-12 核实） | 官方模型列表 |
+| --- | --- | --- | --- | --- |
+| `deepseek` | `https://api.deepseek.com` | `openai` | `deepseek-flash`、`deepseek-v4-pro` | [Models & Pricing](https://api-docs.deepseek.com/quick_start/pricing) |
+| `openai` | `https://api.openai.com/v1` | `openai` | `gpt-6.2-astra`、`gpt-6.2-sol`、`gpt-6-luna` | [Models](https://platform.openai.com/docs/models) |
+| `anthropic` | `https://api.anthropic.com` | `anthropic` | `claude-opus-5-5`、`claude-sonnet-5-5`、`claude-haiku-5-5` | [Models overview](https://docs.claude.com/en/docs/about-claude/models/overview) |
+| `gemini` | `https://generativelanguage.googleapis.com` | `gemini` | `gemini-3.8-flash` | [Models](https://ai.google.dev/gemini-api/docs/models) |
+| `moonshot` | `https://api.moonshot.cn/v1` | `openai` | `kimi-k3.1-pro`、`kimi-k3` | [模型与定价](https://platform.moonshot.cn/docs/pricing/chat) |
+| `qwen` | `https://dashscope.aliyuncs.com/compatible-mode/v1` | `openai` | `qwen4-max`、`qwen3.8-flash` | [Model Studio 模型列表](https://www.alibabacloud.com/help/en/model-studio/models) |
+| `zhipu` | `https://open.bigmodel.cn/api/paas/v4` | `openai` | `glm-5.4` | [模型概览](https://docs.bigmodel.cn/cn/guide/start/model-overview) |
+| `siliconflow` | `https://api.siliconflow.cn/v1` | `openai` | 以官网模型广场为准 | [模型广场](https://cloud.siliconflow.cn/models) |
+| `ollama` | `http://localhost:11434` | `ollama` | 以 `ollama list` 为准（本地已拉取的模型） | [Library](https://ollama.com/library) |
+
+> 自建中转或聚合站：提供方 ID 随便填，接口地址写完整地址，调用协议按中转站兼容的格式选 `openai` 即可；模型名直接用中转站文档里的 ID。
 
 ## 使用
 

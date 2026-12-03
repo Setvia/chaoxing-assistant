@@ -145,7 +145,7 @@
 					label: "模型名称",
 					type: "input",
 					value: defaultConfig$1.llmModel,
-					desc: "如 deepseek-chat、gpt-4o-mini、claude-3-5-sonnet、qwen-plus、llama3.1"
+					desc: "必填，填厂商文档中的当前模型 ID，如 deepseek-flash、gpt-6.2-astra、glm-5.4"
 				}
 			]
 		},
@@ -3000,7 +3000,8 @@
 		const base = resolveBaseUrl(cfg);
 		if (!base) throw new Error("未填写接口地址");
 		const protocol = resolveProtocol(cfg);
-		const model = String(cfg.llmModel || "").trim() || (protocol === "ollama" ? "llama3.1" : "gpt-4o-mini");
+		const model = String(cfg.llmModel || "").trim();
+		if (!model) throw new Error("未填写模型名称");
 		const key = String(cfg.llmApiKey || "").trim();
 		const prompt = buildPrompt(q);
 		let url, headers, body;

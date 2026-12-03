@@ -29,9 +29,10 @@
 ## 安装
 
 1. 浏览器安装 [Tampermonkey](https://www.tampermonkey.net/)（Chrome / Edge 等 Chromium 内核浏览器）。
-2. 打开 Tampermonkey 管理面板 →「添加新脚本」，把本仓库中的
-   `超星学习通助手（大模型版）.js` 全部内容粘贴进去并保存；
-   或直接把该 `.js` 文件拖进 Tampermonkey 管理面板。
+2. 任选一种方式安装：
+   - **一键安装**：点击 [chaoxing-assistant.user.js](https://raw.githubusercontent.com/Setvia/chaoxing-assistant/main/chaoxing-assistant.user.js)，Tampermonkey 会弹出安装页，点「安装」即可；
+   - **手动安装**：打开 Tampermonkey 管理面板 →「添加新脚本」，把 `chaoxing-assistant.user.js` 的内容全部粘贴进去并保存；
+   - **拖拽安装**：把仓库里的 `chaoxing-assistant.user.js` 直接拖进 Tampermonkey 管理面板。
 3. 打开学习通（`*.chaoxing.com`）任意课程页面，右侧出现「满分助手」浮层即安装成功。
 
 ## 配置
@@ -97,7 +98,7 @@ API KEY 错误、未开通该模型，或中转站要求额外的自定义头。
 
 ```
 chaoxing-assistant/
-├── 超星学习通助手（大模型版）.js   # 用户脚本本体
+├── chaoxing-assistant.user.js   # 用户脚本本体（.user.js 后缀，可被 Tampermonkey 直接识别安装）
 ├── README.md
 └── LICENSE
 ```
